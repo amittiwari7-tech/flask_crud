@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('delegate.static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    <title>Delegation Form</title>
+</head>
+<body>
+    <div class="menu">
+        <p><i class="fa-solid fa-plus" id="add"></i></p>
+    </div>
+    <div class="container">
+        <div class="left">
+        <form action="{{ url_for('delegate.taskDelegate')}}" enctype="multipart/form-data" id="delegationForm" method="post">
+            <div class="header">
+               <h2>Task Delegation Form</h2>
+               <i class="fa-solid fa-circle-xmark" id="close"></i>
+            </div>
+
+            <div class="userdata" style="display: none;">
+            <label for="name">User ID</label>
+            <input type="text" name="id" id="id" placeholder="Enter Name...">
+        </div>
+        
+        <div class="userdata">
+            <label for="name">User name</label>
+            <input type="text" name="uname" id="uname" placeholder="Enter Name...">
+        </div>
+          <div class="userdata">
+            <label for="name">Task Name</label>
+            <input type="text" name="tname" id="tname" placeholder="Task Name...">
+        </div>
+          <div class="userdata">
+            <label for="name">Assign Date</label>
+            <input type="date" name="date" id="date">
+        </div>
+          <div class="userdata">
+            <label for="name">Upload Image</label>
+            <input type="file" name="u-image" id="u-image" >
+        </div>
+        <div class="btn-group">
+            <button id="sbmt">Submit</button>
+        </div>
+        </form>
+        </div>
+        <div class="right">
+            <div class="search">
+                   <input type="search" name="search" id="search" placeholder="Search Data.." oninput="searchData()">
+            </div>
+           
+            <table cellpadding="0" cellspacing="0" >
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th style="display: none;">Original Data</th>
+                        <th>Name</th>
+                        <th>Task Name</th>
+                        <th>Date</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                        
+
+                    </tr>
+                </thead>
+                <tbody id="tasktable">
+                    {% for taskData in data  %}
+                    <tr>
+                        <td>{{loop.index}}</td>
+                         <td style="display: none;">{{taskData[0]}}</td>
+                        <td>{{taskData[1]}}</td>
+                        <td>{{taskData[2]}}</td>
+                        <td>{{taskData[3]}}</td>
+                        <td><img src="{{url_for('delegate.static',filename='uploads/' + taskData[4])}}" alt="" srcset="" width="20px"></td>
+                        <td><i class="fa-solid fa-pen update" ></i> <a href="{{ url_for('delegate.deleteData', id=taskData[0]) }}" class="text-danger" onclick="return confirm('Are you sure you want to delete this?');">
+                    <i class="fa fa-trash"></i>
+                </a></i></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+<script src="{{url_for('delegate.static',filename='java.js')}}"></script>
+<script>
+    // change Form Action
+
+saveButton.addEventListener('click', () => {
+    if (saveButton.innerText === 'Update') {
+        let updateURL ="{{ url_for('delegate.updateData') }}"
+        form.action = updateURL ;
+    } else {
+        let addURL = "{{ url_for('delegate.taskDelegate') }}"
+        form.action =addURL;
+    }
+});
+
+
+</script>
+</html>

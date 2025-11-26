@@ -1,0 +1,168 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url("https://5.imimg.com/data5/GV/XU/GLADMIN-32326896/nature-jpg-500x500.jpeg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+
+
+}
+
+.menu {
+
+    height: 90px;
+    margin-left: 45px;
+    padding: 20px;
+
+}
+
+p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #6b5638;
+    border-radius: 50%;
+    margin-left: 2vw;
+    cursor: pointer;
+    box-shadow: 5px 10px 20px #6b5638, -5px 0 -20px #6b5638;
+
+
+
+}
+
+p i {
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5vw;
+}
+
+.left{
+    position: absolute;
+    top: 3vh;
+    left: 9vw;
+}
+
+.right table tr th {
+    border: 1px solid #fff;
+    padding: 5px;
+    color: #fff;
+    text-align: center;
+    background-color: #6b5638;
+}
+
+.right table tr td {
+    border: 1px solid #fff;
+    padding: 5px;
+    color: #fff;
+    text-align: center;
+}
+
+.right table tr td i {
+    cursor: pointer;
+}
+
+.right table tr td a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.search{
+    margin-bottom: 2vh;
+}
+
+.search input{
+    width: 100%;
+    height: 5vh;
+    border-radius: 10px;
+    padding: 10px;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    font-size: 0.8vw;
+}
+
+#delegationForm {
+    width: 0;
+    min-height: 30vh;
+    border: 1px solid lightblue;
+    border-radius: 20px;
+    padding: 1vw 2vh;
+    background-color: #ffffff3a;
+    opacity: 0;
+    transition: all 0.5s linear;
+}
+
+.header{
+    display: flex;
+    height: 8vh;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    
+}
+
+.header i{
+    cursor: pointer;
+    color: #fff;
+    font-size: 1.5vw;
+}
+
+#delegationForm.active{
+    width: 25vw;
+    opacity: 1;
+}
+
+#delegationForm h2 {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-decoration: underline;
+    margin-bottom: 20px;
+}
+
+.userdata {
+    margin-bottom: 10px;
+}
+
+.userdata input {
+    width: 100%;
+    height: 5vh;
+    outline: none;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 1vw;
+}
+
+.userdata label {
+    font-size: 0.9vw;
+    color: #fff;
+}
+
+.btn-group button {
+    width: 100%;
+    height: 4.5vh;
+    border-radius: 10px;
+    background-color: #6b5638;
+    font-size: 1.5vw;
+    cursor: pointer;
+    outline: none;
+    color: #fff;
+}

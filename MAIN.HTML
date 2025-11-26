@@ -1,0 +1,118 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            *{
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+               
+            }
+
+            .main{
+                width: 100%;
+                min-height: 100vh;
+            }
+
+            .page1{
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                /* align-items: center;
+                background: url('https://thumbs.dreamstime.com/z/stunning-image-cherry-blossom-flower-raindrops-nature-petal-water-outdoor-spring-high-resolution-386114693.jpg?ct=jpeg');
+                background-position: center;
+                background-size: cover;
+                background-repeat: no-repeat; */
+                /* background-attachment: fixed; */
+            }
+
+            .page2{
+                height: 100vh;
+                background-color: #fff;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                
+            }
+
+
+            .page2 .left{
+               flex: 1;
+               padding: 120px;
+               display: flex;
+               position: relative;
+                height: 200px;
+               
+            }
+         
+            .textarea{
+                opacity: 0.1;
+                position: absolute;
+                width: 100%;
+                font-size: 10px;
+            }
+
+                   /* ... (other styles remain the same) ... */
+            .textarea-hover{
+                opacity: 1;
+                position: absolute;
+                color:#000;
+                width :0;
+                white-space: nowrap;
+                overflow: hidden;
+                font-size: 10px;
+            }
+           
+
+          
+
+
+             .page2 .right{
+               flex: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main">
+            <div class="page1">
+                
+            </div>
+            <div class="page2">
+                <div class="left">
+                    <div class="textarea">
+                        <h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eveniet quam placeat earum veniam <br> dolore reprehenderit soluta deserunt eaque nobis accusamus!</h1>
+                    </div>
+                       <div class="textarea-hover">
+                        <h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eveniet quam placeat earum veniam <br> dolore reprehenderit soluta deserunt eaque nobis accusamus!</h1>
+                    </div>
+                </div>
+                <div class="right"></div>
+            </div>
+        </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" ></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" ></script>
+    </body>
+    <script>
+   let tl = gsap.timeline({
+    scrollTrigger:{
+        trigger: ".page2",
+        start: "top 34%",
+        end: "top 10%",
+        scrub: true,
+        markers: true,
+        scrub:true
+    }
+});
+
+tl.to('.textarea-hover', {
+    width: '100%',
+    duration:5,
+   
+});
+
+    </script>
+    </html>
