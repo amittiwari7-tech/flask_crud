@@ -4,10 +4,11 @@ mysql = MySQL()
 
 def init_db(app):
   
-    app.config['MYSQL_HOST'] ='localhost'
+    app.config['MYSQL_HOST'] ='mysql.railway.internal'
     app.config['MYSQL_USER'] ='root'
-    app.config['MYSQL_PASSWORD'] =''
-    app.config['MYSQL_DB'] ='delegation'
+    app.config['MYSQL_PASSWORD'] ='SurMIHQiOhSFVzmSjxGuOTHaTJUNdwTg'
+    app.config['MYSQL_PORT'] =3306
+    app.config['MYSQL_DB'] ='railway'
     
     mysql.init_app(app)
     
